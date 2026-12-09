@@ -3,42 +3,47 @@
 	var/directional_beam_enabled = FALSE
 	var/directional_beam_mouse_aim = TRUE
 
+/obj/item
+	/// Isolated carrier/world compositor shared by production and diagnostic PVP lamps.
+	var/directional_beam_mask_type = /atom/movable/lighting_mask/flashlight_60/pvp
+	var/flashlight_world_managed = FALSE
+	var/flashlight_world_armor = FALSE
+
 /obj/item/device/flashlight
-	directional_beam_enabled = TRUE
+	flashlight_world_managed = TRUE
 
 /obj/item/device/flashlight/lamp
-	directional_beam_enabled = FALSE
+	flashlight_world_managed = FALSE
 
 /obj/item/device/flashlight/lantern
-	directional_beam_enabled = FALSE
+	flashlight_world_managed = FALSE
 
 /obj/item/device/flashlight/flare
-	directional_beam_enabled = FALSE
+	flashlight_world_managed = FALSE
 
 /obj/item/device/flashlight/slime
-	directional_beam_enabled = FALSE
-
-/obj/item/device/flashlight/pen
-	directional_beam_enabled = FALSE
-
-/obj/item/device/flashlight/drone
-	directional_beam_enabled = FALSE
+	flashlight_world_managed = FALSE
 
 /obj/item/weapon/gun
-	directional_beam_enabled = TRUE
+	flashlight_world_managed = TRUE
 
 /obj/item/clothing/head/helmet/marine
-	directional_beam_enabled = TRUE
+	flashlight_world_managed = TRUE
 
 /obj/item/clothing/head/hardhat
-	directional_beam_enabled = TRUE
+	flashlight_world_managed = TRUE
+
+/obj/item/clothing/head/helmet/space/pressure
+	flashlight_world_managed = TRUE
 
 /obj/item/clothing/suit/marine
-	directional_beam_enabled = TRUE
+	flashlight_world_managed = TRUE
+	flashlight_world_armor = TRUE
 	directional_beam_mouse_aim = FALSE
 
 /obj/item/clothing/suit/storage/marine
-	directional_beam_enabled = TRUE
+	flashlight_world_managed = TRUE
+	flashlight_world_armor = TRUE
 	directional_beam_mouse_aim = FALSE
 
 /datum/component/directional_beam
@@ -169,13 +174,7 @@
 		return PROCESS_KILL
 	var/mob/living/holder = isliving(source.loc) ? source.loc : null
 	watch_holder(holder)
-	var/usable = isturf(source.loc)
-	if(holder && isturf(holder.loc))
-		usable = holder.is_holding(source)
-		if(ishuman(holder))
-			var/mob/living/carbon/human/human_holder = holder
-			usable = usable || human_holder.head == source || human_holder.wear_suit == source
-	if(!usable || !get_turf(source))
+	if(!source.flashlight_world_carrier() || !get_turf(source))
 		QDEL_NULL(emitter)
 		last_event_state = "stored"
 		return PROCESS_KILL
@@ -188,7 +187,7 @@
 		QDEL_NULL(emitter)
 		return PROCESS_KILL
 	if(!emitter)
-		emitter = new /datum/dynamic_light_source(source, /atom/movable/lighting_mask/flashlight_60)
+		emitter = new /datum/dynamic_light_source(source, source.directional_beam_mask_type)
 	else if(emitter.source_turf != get_turf(source) || emitter.cached_loc != source.loc)
 		sync_position()
 	emitter.source_turf = get_turf(source)
@@ -205,6 +204,8 @@
 	if(holder)
 		var/aim_with_mouse = source.directional_beam_mouse_aim && holder.client
 		beam_angle = aim_with_mouse ? holder.client.directional_light_angle(holder) : dir2angle(holder.dir)
+		if(aim_with_mouse)
+			beam_angle = GLOB.flashlight_world_settings.active_profile.resolve_player_aim(holder, beam_angle)
 		last_event_state = aim_with_mouse ? holder.client.directional_light_event : "body facing"
 	else
 		beam_angle = dir2angle(source.dir)

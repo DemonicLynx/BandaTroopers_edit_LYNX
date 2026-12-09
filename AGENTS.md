@@ -1,21 +1,23 @@
 # AGENTS.md
 
+Локальное рабочее состояние перенесено в `C:/.AI_AGENT/`. Читать и обновлять `PLAN.md`, `TODO.md`, `DECISIONS.md`, `EVIDENCE.md` только там; старую папку в модуле не создавать. В перенесённой папке пока только эти четыре файла. Постоянные правила отсутствовали в LYNX: ссылки на них ниже ведут к существующей базе правил в `C:/BandaTroopers-master`, без изменения её task-state.
+
 Каноническая точка входа для Codex и совместимых AI-агентов в этом репозитории.
 
 ## Порядок чтения
-1. [`modular/__agents/.AI_AGENT/README.md`](./modular/__agents/.AI_AGENT/README.md)
+1. [`C:/BandaTroopers-master/modular/__agents/.AI_AGENT/README.md`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/README.md)
 2. Stable guidance:
-   - [`modular/__agents/.AI_AGENT/PROJECT_CONTEXT.md`](./modular/__agents/.AI_AGENT/PROJECT_CONTEXT.md)
-   - [`modular/__agents/.AI_AGENT/CONFIRMED_UNRESOLVED_ERRORS.md`](./modular/__agents/.AI_AGENT/CONFIRMED_UNRESOLVED_ERRORS.md)
-   - [`modular/__agents/.AI_AGENT/WORKFLOW_RULES.md`](./modular/__agents/.AI_AGENT/WORKFLOW_RULES.md)
-   - [`modular/__agents/.AI_AGENT/POLICIES.md`](./modular/__agents/.AI_AGENT/POLICIES.md)
-   - [`modular/__agents/.AI_AGENT/REQUEST_PATTERNS.md`](./modular/__agents/.AI_AGENT/REQUEST_PATTERNS.md)
+   - [`C:/BandaTroopers-master/modular/__agents/.AI_AGENT/PROJECT_CONTEXT.md`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/PROJECT_CONTEXT.md)
+   - [`C:/BandaTroopers-master/modular/__agents/.AI_AGENT/CONFIRMED_UNRESOLVED_ERRORS.md`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/CONFIRMED_UNRESOLVED_ERRORS.md)
+   - [`C:/BandaTroopers-master/modular/__agents/.AI_AGENT/WORKFLOW_RULES.md`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/WORKFLOW_RULES.md)
+   - [`C:/BandaTroopers-master/modular/__agents/.AI_AGENT/POLICIES.md`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/POLICIES.md)
+   - [`C:/BandaTroopers-master/modular/__agents/.AI_AGENT/REQUEST_PATTERNS.md`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/REQUEST_PATTERNS.md)
    - [`modular/__docs/SS220_DEVELOPMENT_RULES.md`](./modular/__docs/SS220_DEVELOPMENT_RULES.md)
 3. Активный task-state:
-   - [`modular/__agents/.AI_AGENT/PLAN.md`](./modular/__agents/.AI_AGENT/PLAN.md)
-   - [`modular/__agents/.AI_AGENT/TODO.md`](./modular/__agents/.AI_AGENT/TODO.md)
-   - [`modular/__agents/.AI_AGENT/DECISIONS.md`](./modular/__agents/.AI_AGENT/DECISIONS.md)
-   - [`modular/__agents/.AI_AGENT/EVIDENCE.md`](./modular/__agents/.AI_AGENT/EVIDENCE.md)
+   - [`C:/.AI_AGENT/PLAN.md`](C:/.AI_AGENT/PLAN.md)
+   - [`C:/.AI_AGENT/TODO.md`](C:/.AI_AGENT/TODO.md)
+   - [`C:/.AI_AGENT/DECISIONS.md`](C:/.AI_AGENT/DECISIONS.md)
+   - [`C:/.AI_AGENT/EVIDENCE.md`](C:/.AI_AGENT/EVIDENCE.md)
 4. Затем только релевантные продуктовые документы:
    - module-local docs в `modular/**/__docs/**`, если задача привязана к конкретному модулю. Для HALO port/sync/update задач сначала читать [`modular/halo/__docs/HALO_PORT_STATE.md`](./modular/halo/__docs/HALO_PORT_STATE.md)
    - [`.github/guides/STANDARDS.md`](./.github/guides/STANDARDS.md)
@@ -38,11 +40,11 @@
 - В `code/**` и других не-`modular/` путях держать только минимальные точки интеграции, разрешенный fallback и glue-код; это правило не разрешает оставлять старое ядро reachable/callable вопреки утвержденному rewrite/remove/replace плану.
 - Маркеры `SS220 EDIT` применяются в upstream и согласованных config surfaces по правилам из [`modular/__docs/SS220_DEVELOPMENT_RULES.md`](./modular/__docs/SS220_DEVELOPMENT_RULES.md).
 - Сборку и compile-проверки запускать через `BUILD.cmd` или `tools/build/build`, а не через DreamMaker-only workflow.
-- Для локальной итерации не гонять полный `dm-test` на каждую правку: сначала compile/targeted checks. Verification-статус не заменяет Plan Fidelity; если пользователь явно приоритизировал реализацию плана над тестами, фиксировать непройденные проверки как остаточный риск по правилам из [`modular/__agents/.AI_AGENT/WORKFLOW_RULES.md`](./modular/__agents/.AI_AGENT/WORKFLOW_RULES.md).
+- Для локальной итерации не гонять полный `dm-test` на каждую правку: сначала compile/targeted checks. Verification-статус не заменяет Plan Fidelity; если пользователь явно приоритизировал реализацию плана над тестами, фиксировать непройденные проверки как остаточный риск по правилам из [`C:/BandaTroopers-master/modular/__agents/.AI_AGENT/WORKFLOW_RULES.md`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/WORKFLOW_RULES.md).
 - Не использовать деструктивные git-команды без прямого запроса пользователя.
-- `modular/__agents/.AI_AGENT/PLAN.md`, `TODO.md`, `DECISIONS.md`, `EVIDENCE.md` не должны попадать в коммиты и PR. Перед коммитом или открытием PR их нужно вернуть к baseline-состоянию, если задача явно не требует отдельного согласованного обновления этих файлов.
+- `C:/.AI_AGENT/PLAN.md`, `TODO.md`, `DECISIONS.md`, `EVIDENCE.md` не должны попадать в коммиты и PR. Перед коммитом или открытием PR их нужно вернуть к baseline-состоянию, если задача явно не требует отдельного согласованного обновления этих файлов.
 
 ## Маршрутизация
-- Агентная база знаний: [`modular/__agents/.AI_AGENT/`](./modular/__agents/.AI_AGENT/README.md)
+- Агентная база знаний: [`C:/.AI_AGENT/`](C:/BandaTroopers-master/modular/__agents/.AI_AGENT/README.md)
 - SS220/BandaTroopers-specific overlay: [`modular/__docs/SS220_DEVELOPMENT_RULES.md`](./modular/__docs/SS220_DEVELOPMENT_RULES.md)
 - Продуктовые документы: `modular/__docs/**`, `modular/**/__docs/**`, `.github/guides/**`, `tools/**/README.md`, `tgui/**`

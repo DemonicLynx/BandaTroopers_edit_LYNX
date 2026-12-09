@@ -9,15 +9,17 @@
 
 /// Shared normalized aperture for the texture and gameplay lighting.
 /atom/movable/lighting_mask/flashlight_60/proc/beam_weight(forward, side)
+	// Keep the source turf visible; the even-sized aperture never samples this exact point.
+	// This accounting exception has no area and does not create a radial texture halo.
+	if(forward == 0 && side == 0)
+		return 1
 	var/static/inner_slope = tan(20)
 	var/static/outer_slope = tan(40)
 	var/beam = 0
 	if(forward > 0)
 		beam = clamp((outer_slope - abs(side) / forward) / (outer_slope - inner_slope), 0, 1)
 		beam = beam * beam * (3 - 2 * beam)
-	var/halo = clamp(1 - sqrt(side * side + forward * forward) / 0.1, 0, 1)
-	halo = halo * halo * (3 - 2 * halo)
-	return max(beam, halo)
+	return beam
 
 /atom/movable/lighting_mask/flashlight_60/turf_light_factor(turf/target)
 	prepare_heading()

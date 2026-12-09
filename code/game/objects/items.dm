@@ -180,6 +180,7 @@
 	var/list/hud_type = null
 
 /obj/item/Initialize(mapload, ...)
+	flashlight_world_prepare() // SS220 EDIT: select the round lighting backend before movable initialization.
 	. = ..()
 
 	if(inherent_traits)
@@ -201,6 +202,7 @@
 	scatter_item()
 
 /obj/item/Destroy()
+	flashlight_world_unregister() // SS220 EDIT: include off/stored lamps in round settings without retaining deleted items.
 	flags_item &= ~DELONDROP //to avoid infinite loop of unequip, delete, unequip, delete.
 	flags_item &= ~NODROP //so the item is properly unequipped if on a mob.
 	QDEL_NULL_LIST(actions)

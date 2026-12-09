@@ -89,6 +89,8 @@
 	if(opacity)
 		AddElement(/datum/element/light_blocking)
 	// SS220 EDIT - START: directional lamps own a single modular emitter.
+	if(flashlight_world_initialize())
+		return
 	if(directional_beam_enabled)
 		AddComponent(/datum/component/directional_beam)
 		return

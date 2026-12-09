@@ -1198,8 +1198,7 @@ GLOBAL_LIST_INIT(allowed_helmet_items, list(
 /obj/item/clothing/head/helmet/marine/veteran/pmc/enclosed/Initialize()
 	. = ..()
 	// light_holder = new(src)
-	if(!directional_beam_enabled) // SS220 EDIT: no second circular emitter beside the directional lamp.
-		light_holder = new(src)
+	flashlight_world_sync_helper() // SS220 EDIT: the round profile owns the legacy helper lifecycle.
 	update_icon()
 
 /obj/item/clothing/head/helmet/marine/veteran/pmc/enclosed/Destroy()

@@ -128,8 +128,7 @@
 	pockets.max_storage_space = 8
 
 	// light_holder = new(src)
-	if(!directional_beam_enabled) // SS220 EDIT: a single body-facing beam replaces the circular/helper pair.
-		light_holder = new(src)
+	flashlight_world_sync_helper() // SS220 EDIT: the round profile owns the legacy helper lifecycle.
 
 /obj/item/clothing/suit/storage/marine/Destroy()
 	QDEL_NULL(light_holder)
@@ -745,8 +744,7 @@
 	update_icon()
 
 	// light_holder = new(src)
-	if(!directional_beam_enabled) // SS220 EDIT: a single body-facing beam replaces the circular/helper pair.
-		light_holder = new(src)
+	flashlight_world_sync_helper() // SS220 EDIT: the round profile owns the legacy helper lifecycle.
 
 /obj/item/clothing/suit/marine/Destroy()
 	QDEL_NULL(light_holder)

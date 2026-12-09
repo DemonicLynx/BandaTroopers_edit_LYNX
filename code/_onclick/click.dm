@@ -381,6 +381,7 @@
 	view = mob.check_view_change(new_size, source)
 	apply_clickcatcher()
 	mob.reload_fullscreens()
+	pvp_all_refresh_view() // SS220 EDIT: refresh private PVP_All vision after the actual view change.
 
 	if(prefs.adaptive_zoom)
 		INVOKE_ASYNC(src, PROC_REF(adaptive_zoom))

@@ -13,6 +13,7 @@
 /client/proc/directional_light_camera_changed()
 	directional_light_cached_angle = null
 	SEND_SIGNAL(mob, "directional_light_aim")
+	pvp_all_refresh_view()
 
 /client/proc/directional_light_track(atom/object, location, control, params)
 	// Obscured map cells hit the map's click catcher, not an interactive HUD button.

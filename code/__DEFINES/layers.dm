@@ -223,7 +223,8 @@
 \*=============================*/
 
 /// NEVER HAVE ANYTHING BELOW THIS PLANE ADJUST IF YOU NEED MORE SPACE
-#define LOWEST_EVER_PLANE -200
+// #define LOWEST_EVER_PLANE -200
+#define LOWEST_EVER_PLANE -10000 // SS220 EDIT: reserve isolated PVP light channels below the ordinary world planes.
 
 /// Floor plane, self explanatory. Used for Ambient Occlusion filter
 #define FLOOR_PLANE -7
